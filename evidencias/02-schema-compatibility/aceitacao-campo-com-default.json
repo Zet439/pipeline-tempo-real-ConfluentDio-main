@@ -1,0 +1,18 @@
+{
+  "coletado_em_utc": "2026-11-25T02:50:13Z",
+  "ambiente": "env-po7312 (desafio-final)",
+  "cluster": "lkc-zmwk200 (desafio-basic)",
+  "schema_registry": "Stream Governance ESSENTIALS",
+  "subject": "desafio.public.customers-value",
+  "versao_base": "latest",
+  "nivel_compatibilidade_efetivo": "BACKWARD",
+  "endpoint_utilizado": "schema-registry schema compatibility validate (apenas teste; NAO registra nova versao)",
+  "comando": "confluent schema-registry schema compatibility validate kafka/schemas/customers-add-optional.avsc --type avro --subject desafio.public.customers-value --version latest -o json",
+  "caso_testado": "kafka/schemas/customers-add-optional.avsc",
+  "descricao_caso": "Adiciona o campo 'loyalty_tier' do tipo union [\"null\",\"string\"] COM default null (opcional), dentro do record Value do envelope Debezium.",
+  "campo_envolvido": "loyalty_tier",
+  "por_que_aceito": "Sob BACKWARD, adicionar um campo opcional com default e seguro: o consumidor novo, ao ler dados antigos que nao tem o campo, assume o valor default. Por isso is_compatible=true.",
+  "resultado": {
+    "is_compatible": true
+  }
+}

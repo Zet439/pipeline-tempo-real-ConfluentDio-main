@@ -1,0 +1,16 @@
+{
+  "coletado_em_utc": "2026-11-25T02:50:13Z",
+  "ambiente": "env-po7312 (desafio-final)",
+  "cluster": "lkc-zmwk200 (desafio-basic)",
+  "subject": "desafio.public.customers-value",
+  "versao_base": "latest",
+  "nivel_compatibilidade_efetivo": "BACKWARD",
+  "endpoint_utilizado": "schema-registry schema compatibility validate (apenas teste; NAO registra nova versao)",
+  "comando": "confluent schema-registry schema compatibility validate kafka/schemas/customers-remove-required.avsc --type avro --subject desafio.public.customers-value --version latest -o json",
+  "caso_testado": "kafka/schemas/customers-remove-required.avsc",
+  "descricao_caso": "Remove o campo obrigatorio 'email' do record Value do envelope Debezium.",
+  "campo_envolvido": "email",
+  "resultado": {
+    "is_compatible": true
+  }
+}

@@ -156,9 +156,6 @@ Os statements Flink rodam com o usuário da conta. Em produção, o RBAC é o pa
 | 7 | Neon (Postgres gerenciado) | Postgres local em Docker | acessível pela nuvem, como o conector gerenciado exige. Custo: plano Free com compute que pode suspender e exigência de SNI. |
 | 8 | Join comum no enriquecimento | Join temporal (`FOR SYSTEM_TIME AS OF`) | as contas só têm versão a partir do snapshot do CDC; o temporal descartaria transações anteriores a esse ponto. Custo: estado sem versão histórica; mitigado com `sql.state-ttl`. |
 
-## Próximos passos
-
-
 
 ## As camadas do Confluent Cloud neste projeto
 

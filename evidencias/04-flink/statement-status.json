@@ -1,0 +1,21 @@
+{
+  "coletado_em_utc": "2026-11-25T03:14:00Z",
+  "ambiente": "env-po7312 (desafio-final)",
+  "regiao": "aws/us-east-1",
+  "compute_pool": "desafio-pool (lfcp-1266rk3), status PROVISIONED, current_cfu=3, max_cfu=5",
+  "comando": "confluent flink statement list --environment env-po7312 --cloud aws --region us-east-1 -o json",
+  "statements_relevantes": [
+    {"name": "tx-stream-insert", "status": "RUNNING", "papel": "TO_CHANGELOG(desafio.public.transactions, INSERT) -> tx_stream (append-only)"},
+    {"name": "fraud-detect",     "status": "RUNNING", "papel": "MATCH_RECOGNIZE PATTERN (T{3}) WITHIN 60s PARTITION BY card_id -> fraud_alerts"},
+    {"name": "tx-enrich",        "status": "RUNNING", "papel": "JOIN tx_stream x desafio.public.accounts -> tx_enriched"}
+  ],
+  "statements_de_criacao_de_tabela": [
+    {"statement": "CREATE TABLE tx_stream ...", "status": "COMPLETED"},
+    {"statement": "CREATE TABLE fraud_alerts ...", "status": "COMPLETED"},
+    {"statement": "CREATE TABLE tx_enriched ...", "status": "COMPLETED"}
+  ],
+  "statements_falhos_historicos": [
+    {"name": "workspace-...-cb92aee5", "statement": "01_tx_stream_create.sql", "status": "FAILED", "detalhe": "SQL parse failed (arquivo enviado como literal); posteriormente recriado com DDL correto (COMPLETED)"},
+    {"name": "workspace-...-1accfaf9", "statement": "01_tx_stream_create.sql", "status": "FAILED", "detalhe": "idem"}
+  ]
+}

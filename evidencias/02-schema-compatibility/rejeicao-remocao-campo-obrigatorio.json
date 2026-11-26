@@ -1,0 +1,18 @@
+{
+  "coletado_em_utc": "2026-11-25T02:50:13Z",
+  "ambiente": "env-po7312 (desafio-final)",
+  "cluster": "lkc-zmwk200 (desafio-basic)",
+  "schema_registry": "Stream Governance ESSENTIALS",
+  "subject": "desafio.public.customers-value",
+  "versao_base": "latest",
+  "nivel_compatibilidade_efetivo": "BACKWARD (herdado do top-level; o subject nao possui override de compatibilidade)",
+  "endpoint_utilizado": "schema-registry schema compatibility validate (apenas teste; NAO registra nova versao)",
+  "comando": "confluent schema-registry schema compatibility validate kafka/schemas/customers-add-required.avsc --type avro --subject desafio.public.customers-value --version latest -o json",
+  "caso_testado": "kafka/schemas/customers-add-required.avsc",
+  "descricao_caso": "Adiciona o campo 'loyalty_tier' do tipo string, sem default (portanto obrigatorio), dentro do record Value do envelope Debezium.",
+  "campo_envolvido": "loyalty_tier",
+  "por_que_rejeitado": "Sob compatibilidade BACKWARD, adicionar um campo obrigatorio sem default quebra a leitura de dados antigos: um consumidor com o schema novo nao conseguiria preencher o campo ausente nos registros gravados com o schema anterior. Por isso o Schema Registry responde is_compatible=false.",
+  "resultado": {
+    "is_compatible": false
+  }
+}

@@ -1,50 +1,12 @@
-[
-  {
-    "principal": "User:sa-r2g5211",
-    "permission": "ALLOW",
-    "operation": "CREATE",
-    "resource_type": "TOPIC",
-    "resource_name": "__debezium-heartbeat",
-    "pattern_type": "PREFIXED"
-  },
-  {
-    "principal": "User:sa-r2g5211",
-    "permission": "ALLOW",
-    "operation": "CREATE",
-    "resource_type": "TOPIC",
-    "resource_name": "desafio",
-    "pattern_type": "PREFIXED"
-  },
-  {
-    "principal": "User:sa-r2g5211",
-    "permission": "ALLOW",
-    "operation": "DESCRIBE",
-    "resource_type": "TOPIC",
-    "resource_name": "__debezium-heartbeat",
-    "pattern_type": "PREFIXED"
-  },
-  {
-    "principal": "User:sa-r2g5211",
-    "permission": "ALLOW",
-    "operation": "DESCRIBE",
-    "resource_type": "TOPIC",
-    "resource_name": "desafio",
-    "pattern_type": "PREFIXED"
-  },
-  {
-    "principal": "User:sa-r2g5211",
-    "permission": "ALLOW",
-    "operation": "WRITE",
-    "resource_type": "TOPIC",
-    "resource_name": "__debezium-heartbeat",
-    "pattern_type": "PREFIXED"
-  },
-  {
-    "principal": "User:sa-r2g5211",
-    "permission": "ALLOW",
-    "operation": "WRITE",
-    "resource_type": "TOPIC",
-    "resource_name": "desafio",
-    "pattern_type": "PREFIXED"
-  }
-]
+{
+  "coletado_em_utc": "2026-11-25T02:50:13Z",
+  "ambiente": "env-po7312 (desafio-final)",
+  "cluster": "lkc-zmwk200 (desafio-basic)",
+  "service_account": "sa-8m7wmor (desafio-consumer)",
+  "comando": "confluent kafka acl list --environment env-po7312 --cluster lkc-zmwk200 --service-account sa-8m7wmor -o json",
+  "acls": [
+    { "principal": "User:sa-8m7wmor", "permission": "ALLOW", "operation": "DESCRIBE", "resource_type": "TOPIC", "resource_name": "desafio", "pattern_type": "PREFIXED" },
+    { "principal": "User:sa-8m7wmor", "permission": "ALLOW", "operation": "READ",     "resource_type": "GROUP", "resource_name": "desafio", "pattern_type": "PREFIXED" },
+    { "principal": "User:sa-8m7wmor", "permission": "ALLOW", "operation": "READ",     "resource_type": "TOPIC", "resource_name": "desafio", "pattern_type": "PREFIXED" }
+  ]
+}
