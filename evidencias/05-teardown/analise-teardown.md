@@ -1,6 +1,6 @@
 # Evidência 5 — teardown
 
-Abaixo o teardown com environment list e api-key omitidos pois haviam outros projetos listados:
+Abaixo o teardown com chaves api usadas invalidadas, environment list e api-key omitidos pois haviam outros projetos listados:
 
 >> 1/6 Parar statements Flink (cobram CFU enquanto rodam)
 No Flink endpoint is specified, defaulting to public endpoint: https://flink.us-east-1.aws.confluent.cloud
